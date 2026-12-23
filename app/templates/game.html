@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Play — ERAZZLE{% endblock %}
+
+{% block head_extra %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/game.css') }}">
+{% endblock %}
+
+{% block content %}
+<section id="game-shell" class="game-shell" data-game-id="{{ game_id }}" aria-label="Game session">
+  <header class="game-topbar">
+    <div class="game-topbar-meta">
+      <span id="game-mode-label" class="game-mode-label">Loading...</span>
+      <span id="round-progress" class="game-round-progress">Round — / —</span>
+      <span id="score-total" class="game-score-total">0 pts</span>
+    </div>
+    <a class="game-exit-link" href="/">Exit</a>
+  </header>
+
+  <div id="round-stage" class="game-stage">
+    <p id="game-status" class="game-status" aria-live="polite">Loading round...</p>
+    <h1 id="round-prompt" class="round-prompt"></h1>
+    <div id="round-content" class="round-content"></div>
+  </div>
+
+  <div id="round-feedback" class="round-feedback" aria-live="polite" hidden></div>
+
+  <div class="game-actions">
+    <div class="game-actions-primary">
+      <button type="button" id="submit-answer-btn" class="btn-primary" disabled>Check Answer</button>
+      <button type="button" id="next-round-btn" class="btn-primary" hidden>Next Round</button>
+      <button type="button" id="skip-round-btn" class="btn-secondary">Skip</button>
+    </div>
+    <button type="button" id="report-issue-btn" class="btn-ghost" hidden>Report an Issue</button>
+  </div>
+</section>
+{% endblock %}

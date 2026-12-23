@@ -3,7 +3,6 @@ import json
 import secrets
 
 from flask import Blueprint, current_app, jsonify, render_template, request
-from markupsafe import escape
 
 from app.catalog import get_catalog
 from app.db import get_db
@@ -86,17 +85,7 @@ def play_setup():
 @bp.get("/games/<game_id>")
 def game_page(game_id):
     get_or_create_player_id()
-    safe_game_id = escape(game_id)
-    return (
-        "<!doctype html>"
-        '<html lang="en">'
-        '<head><meta charset="utf-8"><title>Erazzle Game</title></head>'
-        "<body>"
-        "<h1>Game Session</h1>"
-        f"<p>Game ID: {safe_game_id}</p>"
-        "</body>"
-        "</html>"
-    )
+    return render_template("game.html", game_id=game_id)
 
 
 @bp.get("/api/catalog")
