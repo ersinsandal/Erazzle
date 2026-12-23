@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Game Setup — ERAZZLE{% endblock %}
+
+{% block content %}
+{% set active_mode = selected_mode or catalog.modes[0].id %}
+<section class="setup-page" aria-labelledby="setup-title">
+  <header class="setup-header">
+    <a class="back-link" href="/"><span aria-hidden="true">&larr;</span> Back to Modes</a>
+    <h1 id="setup-title" class="setup-title">Game Setup</h1>
+    <p class="setup-subtitle">Choose your mode, category, difficulty, and round count before starting.</p>
+  </header>
+
+  <div class="setup-card">
+    <form id="setup-form" class="setup-form" novalidate>
+      <fieldset class="setup-group">
+        <legend class="setup-legend">Mode</legend>
+        <div class="choice-grid-modes">
+          {% for mode in catalog.modes %}
+          <div class="choice-option">
+            <input
+              class="choice-input"
+              type="radio"
+              id="mode-{{ mode.id }}"
+              name="mode"
+              value="{{ mode.id }}"
+              {% if mode.id == active_mode %}checked{% endif %}
+            >
+            <label class="choice-chip choice-chip-mode" for="mode-{{ mode.id }}">
+              <span class="choice-chip-title">{{ mode.name }}</span>
+              <span class="choice-chip-desc">{{ mode.description }}</span>
+            </label>
+          </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend class="setup-legend">Category</legend>
+        <div class="choice-chips">
+          {% for category in catalog.categories %}
+          <div class="choice-option">
+            <input
+              class="choice-input"
+              type="radio"
+              id="category-{{ category.id }}"
+              name="category"
+              value="{{ category.id }}"
+              {% if category.id == catalog.defaults.category %}checked{% endif %}
+            >
+            <label class="choice-chip" for="category-{{ category.id }}">{{ category.name }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend class="sr-only">Custom Topic (optional)</legend>
+        <details class="topic-details">
+          <summary>Add a custom topic (optional)</summary>
+          <div class="topic-field">
+            <label class="topic-label" for="topic-input">Custom topic</label>
+            <input
+              id="topic-input"
+              class="topic-input"
+              name="topic"
+              type="text"
+              maxlength="120"
+              placeholder="e.g. space exploration, game console launches"
+              aria-describedby="topic-hint"
+            >
+            <p id="topic-hint" class="setup-hint">Optional focus within your chosen category (3–120 characters).</p>
+          </div>
+        </details>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend class="setup-legend">Difficulty</legend>
+        <div class="choice-chips">
+          {% for difficulty in catalog.difficulties %}
+          <div class="choice-option">
+            <input
+              class="choice-input"
+              type="radio"
+              id="difficulty-{{ difficulty.id }}"
+              name="difficulty"
+              value="{{ difficulty.id }}"
+              {% if difficulty.id == catalog.defaults.difficulty %}checked{% endif %}
+            >
+            <label class="choice-chip" for="difficulty-{{ difficulty.id }}">{{ difficulty.name }}</label>
+          </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="setup-group">
+        <legend class="setup-legend">Rounds</legend>
+        <div class="choice-chips">
+          {% for round_option in catalog.round_options %}
+          <div class="choice-option">
+            <input
+              class="choice-input"
+              type="radio"
+              id="rounds-{{ round_option }}"
+              name="round_count"
+              value="{{ round_option }}"
+              {% if round_option == catalog.defaults.round_count %}checked{% endif %}
+            >
+            <label class="choice-chip" for="rounds-{{ round_option }}">{{ round_option }} rounds</label>
+          </div>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="setup-footer">
+        <div id="availability-status" class="setup-availability" aria-live="polite">Checking saved questions...</div>
+        <div id="setup-feedback" class="setup-feedback" role="alert" hidden></div>
+        <div class="setup-actions">
+          <button type="submit" id="start-game-btn" class="btn-primary">Start Game</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

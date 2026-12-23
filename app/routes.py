@@ -68,26 +68,18 @@ def index():
 @bp.get("/play/setup")
 def play_setup():
     get_or_create_player_id()
+    catalog_data = get_catalog()
     requested_mode = request.args.get("mode")
-    known_modes = {mode["id"]: mode for mode in get_catalog()["modes"]}
-    selected_mode = known_modes.get(requested_mode)
-
-    if selected_mode:
-        mode_summary = f"Selected mode: {escape(selected_mode['name'])} ({escape(selected_mode['id'])})"
-    elif requested_mode:
-        mode_summary = f"Unknown mode: {escape(requested_mode)}"
-    else:
-        mode_summary = "No mode selected."
-
-    return (
-        "<!doctype html>"
-        '<html lang="en">'
-        '<head><meta charset="utf-8"><title>Erazzle Setup</title></head>'
-        "<body>"
-        "<h1>Game Setup</h1>"
-        f"<p>{mode_summary}</p>"
-        "</body>"
-        "</html>"
+    valid_modes = {mode["id"] for mode in catalog_data["modes"]}
+    selected_mode = (
+        requested_mode
+        if requested_mode in valid_modes
+        else catalog_data["modes"][0]["id"]
+    )
+    return render_template(
+        "setup.html",
+        catalog=catalog_data,
+        selected_mode=selected_mode,
     )
 
 
