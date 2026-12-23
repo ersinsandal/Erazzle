@@ -2,8 +2,13 @@
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
-  <h1 id="hero-title" class="hero-title">ERAZZLE</h1>
-  <p class="hero-subtitle">The Puzzle of Ages</p>
+  <div class="hero-header">
+    <img class="hero-logo" src="{{ url_for('static', filename='assets/logo.png') }}" alt="ERAZZLE emblem" width="96" height="96">
+    <div class="hero-heading">
+      <h1 id="hero-title" class="hero-title">ERAZZLE</h1>
+      <p class="hero-subtitle">The Puzzle of Ages</p>
+    </div>
+  </div>
   <p class="hero-description">
     Solve events across eras in four distinct time puzzles — choose your topic, spot connections, and learn something new every round.
   </p>
