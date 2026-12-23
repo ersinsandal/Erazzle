@@ -8,9 +8,23 @@ def get_correct_order(events: list[dict]) -> list[str]:
     return [event["id"] for event in ordered_events]
 
 
-def shuffle_cards(events: list[dict]) -> list[dict]:
+def shuffle_cards(
+    events: list[dict], rng: random.Random | None = None
+) -> list[dict]:
     shuffled = list(events)
-    random.shuffle(shuffled)
+    if len(shuffled) < 2:
+        return shuffled
+
+    shuffler = rng if rng is not None else random
+    correct_order = get_correct_order(events)
+
+    for _ in range(20):
+        shuffler.shuffle(shuffled)
+        if [event["id"] for event in shuffled] != correct_order:
+            return shuffled
+
+    # Deterministic fallback when repeated shuffles still match the answer.
+    shuffled[0], shuffled[1] = shuffled[1], shuffled[0]
     return shuffled
 
 
